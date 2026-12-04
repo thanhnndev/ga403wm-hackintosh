@@ -33,7 +33,7 @@
 | ✅ Nhập liệu, USB, webcam | Bàn phím, touchpad (chạy ngắt GPIO với bản build từ [VoodooGPIO PR #22](https://github.com/VoodooI2C/VoodooGPIO/pull/22) upstream, không kèm ở đây; nếu không thì dùng chế độ polling), USB, camera UVC |
 | ✅ Công cụ lập trình | Docker Desktop và Android emulator (`RyzenHV`), iOS Simulator |
 | ✅ Tắt máy | Tắt hẳn |
-| ⚠️ Một phần | Ngủ / thức (đạt 2026-11-07, chưa test lại), RTX 5060 ở chế độ Standard, các cỡ HiDPI, điện năng và nhiệt khi tải nặng |
+| ⚠️ Một phần | Ngủ / thức (đạt 2026-11-07, chưa test lại), RTX 5060 với NullMoth 3.1 (Metal và bài test compute đạt; app chọn RTX bằng `NVMTL_GPU=nvidia`, [hướng dẫn](https://github.com/thanhnndev/strix-890m-macos/blob/main/docs/INSTALL.md#nvidia-31-under-the-890m-stack)), các cỡ HiDPI, điện năng và nhiệt khi tải nặng |
 | ❌ Chưa kiểm chứng | HDR, cổng tai nghe, đầu đọc thẻ SD, AirDrop, mã hóa video phần cứng |
 
 Từng mục kèm ngày và bằng chứng: [docs/STATE-AND-ROADMAP.md](docs/STATE-AND-ROADMAP.md) (tiếng Anh).
@@ -44,9 +44,9 @@ Từng mục kèm ngày và bằng chứng: [docs/STATE-AND-ROADMAP.md](docs/STA
 |---|---|---|
 | [rog-control-macos](https://github.com/thanhnndev/rog-control-macos) | App ROG Control, `AsusWmi`, `AmdCppc`, `rogkeyd`, `StrixDgpuGate` | [rogcontrol-v0.6.1](https://github.com/thanhnndev/rog-control-macos/releases/tag/rogcontrol-v0.6.1) |
 | [mt7925-macos](https://github.com/thanhnndev/mt7925-macos) | Kext Wi-Fi và Bluetooth cho MT7925 | [v2.0-beta.1](https://github.com/thanhnndev/mt7925-macos/releases/tag/v2.0-beta.1), [bt-v1.2](https://github.com/thanhnndev/mt7925-macos/releases/tag/bt-v1.2) |
-| [nvidia-macos-driver](https://github.com/thanhnndev/nvidia-macos-driver) (fork của [nullmoth](https://github.com/nullmoth/nvidia-macos-driver)) | Driver màn hình và Metal cho Radeon 890M (`NMXGPU`), PolyForm Noncommercial | [ga403wm-890m-out58](https://github.com/thanhnndev/nvidia-macos-driver/tree/ga403wm-890m-out58) (tag mã nguồn); đang chạy: out-58 (`claude/integ-out58` f9dd05b6), NMXAccel e836fbeb, plugin aeebe156; nhánh ghi trong [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos#the-stack) |
+| [nvidia-macos-driver](https://github.com/thanhnndev/nvidia-macos-driver) (fork của [nullmoth](https://github.com/nullmoth/nvidia-macos-driver)) | Driver màn hình và Metal cho Radeon 890M (`NMXGPU`), và NVIDIA 3.1 của NullMoth với `NVRM` chờ 890M của dự án, PolyForm Noncommercial | [ga403wm-890m-out58](https://github.com/thanhnndev/nvidia-macos-driver/tree/ga403wm-890m-out58) (tag mã nguồn); đang chạy: out-58 (`claude/integ-out58` f9dd05b6), NMXAccel e836fbeb, plugin a5995a03, translator 82626a1f, NVRM 3.1 f3ab5c29; tag ghi trong [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos#the-stack) |
 | [ryzen-hypervisor.framework](https://github.com/thanhnndev/ryzen-hypervisor.framework) (fork của [OverlordDev](https://github.com/OverlordDev/ryzen-hypervisor.framework)) | Hypervisor AMD-V cho Docker và Android emulator | [v0.7.25-ga403wm](https://github.com/thanhnndev/ryzen-hypervisor.framework/releases/tag/v0.7.25-ga403wm) (mã nguồn) |
-| [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos) | **Bắt đầu từ đây cho Radeon 890M**: driver nào chạy, mỗi phần build từ đâu, hướng dẫn cài / kiểm tra / gỡ / build. Kèm nghiên cứu trước đây | [igpu-out58](https://github.com/thanhnndev/strix-890m-macos/releases/tag/igpu-out58) (phần BSD, script) |
+| [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos) | **Bắt đầu từ đây cho Radeon 890M**: driver nào chạy, mỗi phần build từ đâu, hướng dẫn cài / kiểm tra / gỡ / build. Kèm nghiên cứu trước đây | [igpu-out58-nv31](https://github.com/thanhnndev/strix-890m-macos/releases/tag/igpu-out58-nv31) (phần BSD, script) |
 
 Repo này giữ EFI OpenCore tham khảo (`efi/`, serial là giá trị giả), tài liệu, công cụ cho 890M và các kext nhỏ
 `ItlXhciKick` (sửa lag USB), `StrixS0ix` (ngủ S0), `StrixSbxMap` (WebGL trên Safari) và `TapGuard`.
