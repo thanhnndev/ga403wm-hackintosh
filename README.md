@@ -25,7 +25,7 @@
 
 | | |
 |---|---|
-| ✅ Display | Internal OLED on the Radeon 890M, 2880x1800 at 120 Hz, brightness, Metal for all apps, WebGL; hardware colour pipeline and cursor plane |
+| ✅ Display | Internal OLED on the Radeon 890M, 2880x1800 at 120 Hz, brightness, Metal for all apps, WebGL; hardware colour pipeline and cursor plane. Guide: [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos) |
 | ✅ Video | Hardware decode of H.264, HEVC, VP9, AV1 (`VCNDec`) |
 | ✅ Wi-Fi / Bluetooth | MediaTek MT7925 with the native Wi-Fi menu; BLE devices ([mt7925-macos](https://github.com/thanhnndev/mt7925-macos)) |
 | ✅ ROG controls | Performance modes, fans, power limits (a 25 W limit set and held, measured 2026-11-27), charge limit, GPU Eco mode, keyboard light, Slash, Fn keys ([rog-control-macos](https://github.com/thanhnndev/rog-control-macos)) |
@@ -46,7 +46,7 @@ Every item with its date and evidence: [docs/STATE-AND-ROADMAP.md](docs/STATE-AN
 | [mt7925-macos](https://github.com/thanhnndev/mt7925-macos) | MT7925 Wi-Fi and Bluetooth kexts | [v2.0-beta.1](https://github.com/thanhnndev/mt7925-macos/releases/tag/v2.0-beta.1), [bt-v1.2](https://github.com/thanhnndev/mt7925-macos/releases/tag/bt-v1.2) |
 | [nvidia-macos-driver](https://github.com/thanhnndev/nvidia-macos-driver) (fork of [nullmoth's](https://github.com/nullmoth/nvidia-macos-driver)) | Radeon 890M display and Metal driver (`NMXGPU`), PolyForm Noncommercial | [ga403wm-890m-out53](https://github.com/thanhnndev/nvidia-macos-driver/tree/ga403wm-890m-out53) (source tag); live: out-54 and plugin d70ae280, still in review |
 | [ryzen-hypervisor.framework](https://github.com/thanhnndev/ryzen-hypervisor.framework) (fork of [OverlordDev's](https://github.com/OverlordDev/ryzen-hypervisor.framework)) | AMD-V hypervisor for Docker and the Android emulator | [v0.7.25-ga403wm](https://github.com/thanhnndev/ryzen-hypervisor.framework/releases/tag/v0.7.25-ga403wm) (source) |
-| [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos) | Earlier 890M research, superseded | none |
+| [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos) | **Start here for the Radeon 890M**: which driver runs, where each piece is built from, install / check / undo / build guide. Also the earlier research | none (docs) |
 
 This repository holds the OpenCore EFI reference (`efi/`, with placeholder serials), the docs, the 890M tools and the
 small kexts `ItlXhciKick` (USB lag fix), `StrixS0ix` (S0 sleep), `StrixSbxMap` (Safari WebGL) and `TapGuard`.
