@@ -288,7 +288,7 @@ if [[ $DRY == 1 ]]; then
     note "would: install.sh (replaces $NVK, the bundle, nvmtl, firmware, allow list, jobs; builds and publishes an AuxKC)"
     note "       with NMXAudio in it, because this Mac has an HD Audio controller on macOS 26"
 else
-    trap on_exit EXIT; ARMED=1
+    trap on_exit EXIT; ARMED=1; trap "exit 1" INT TERM HUP; trap "" PIPE
     upstream || die "upstream install.sh failed"
 fi
 
@@ -311,11 +311,11 @@ else
     ditto "$B" "$T"
     # Resources is merged (3.1 may ship files we do not have); the rest is replaced
     for p in $OURS_BUNDLE; do [[ $p == Contents/Resources ]] || rm -rf "${T:?}/$p"; ditto "$O/NVMTLDriver.bundle/$p" "$T/$p"; done
-    codesign -f -s - "$T" && codesign -v "$T"
+    codesign -f -s - "$T" || die "sign $T"; codesign -v "$T" || die "verify $T"
     swap_in "$T" "$B"; chown -R root:wheel "$B"
     for p in $OURS_VK; do
         if [[ -L $O/nvmtl/$p ]]; then rm -f "${VK:?}/$p"; ln -s "$(readlink "$O/nvmtl/$p")" "$VK/$p"
-        elif [[ -d $O/nvmtl/$p ]]; then ditto "$O/nvmtl/$p" "$VK/$p"
+        elif [[ -d $O/nvmtl/$p ]]; then rm -rf "${VK:?}/$p"; ditto "$O/nvmtl/$p" "$VK/$p"
         elif [[ -f $O/nvmtl/$p ]]; then rm -f "${VK:?}/$p"; ditto "$O/nvmtl/$p" "$VK/$p"
         fi
     done
