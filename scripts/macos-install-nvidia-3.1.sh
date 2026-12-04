@@ -16,7 +16,8 @@
 # NVRM and the 890M (Step124): the live NVRM is our patched build that waits for NMXAMDFB before this card's MSI enable.
 # Upstream 3.1 has no such wait. Pass ONE of:
 #   --nvrm <NVRM.kext>   our 3.1 NVRM with the wait ported (built outside this repo)
-#   --settle             keep upstream's NVRM; requires boot-arg nvrmsettle=5000 or more (timer only, no handshake)
+#   --settle             keep upstream's NVRM; requires boot-arg nvrmsettle=5000 or more in config.plist, or in the
+#                        current NVRAM when the ESP is not mounted (timer only, no handshake)
 # GPU firmware (not in the package): already installed 620.70.06 files are reused, else pass ONE of:
 #   --nvidia-run <NVIDIA-Linux-x86_64-620.70.06.run>   a file you already have (checked against upstream's pin)
 #   --allow-fw-download                                upstream's installer downloads it (about 550 MB, download.nvidia.com)
@@ -45,6 +46,7 @@ E=/Library/Extensions; GB=/Library/GPUBundles; NM=/Library/NullMoth; LD=/Library
 B=$GB/NVMTLDriver.bundle; VK=$GB/nvmtl; ALLOW=$GB/nvmtl-allow.txt
 KC=/Library/KernelCollections/AuxiliaryKernelExtensions.kc
 GUID=7C436110-AB2A-4BBB-A880-FE41995C9F82
+CFG=${CFG:-/Volumes/ESP/EFI/OC/config.plist}
 NVK="NVRM NVAccel NVRMFB NVRMAGDC"
 OURS_VK="libvulkan_radeon.dylib radeon_icd.json libvulkan_intel.dylib intel_icd.json libdrm.2.dylib libdrm_amdgpu.1.dylib libvulkan.1.4.362.dylib libvulkan.1.dylib libvulkan.dylib air-opt share"
 OURS_BUNDLE="Contents/MacOS/NVMTLDriver Contents/MacOS/libnvmtl_translate.dylib Contents/MacOS/air-runtime Contents/Resources"
@@ -59,7 +61,7 @@ while [[ $# -gt 0 ]]; do
         --settle) SETTLE=1 ;;
         --nvidia-run) FWRUN=${2:?--nvidia-run needs a path}; shift ;;
         --allow-fw-download) FWDL=1 ;;
-        -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,29p' "$0"; exit 0 ;;
         *) echo "unknown argument $1"; exit 2 ;;
     esac
     shift
@@ -85,8 +87,12 @@ has_str() { grep -qaF "$2" "$1"; }
 in_kc() {  # <kc> <uuid>
     /usr/bin/python3 -I -c 'import sys; sys.exit(0 if bytes.fromhex(sys.argv[2].replace("-","")) in open(sys.argv[1],"rb").read() else 1)' "$1" "$2"
 }
+boot_args_next() {  # what the next boot gets: OpenCore's config.plist when the ESP is mounted, else the current NVRAM
+    if [[ -r $CFG ]]; then /usr/libexec/PlistBuddy -c "Print :NVRAM:Add:$GUID:boot-args" "$CFG" 2>/dev/null
+    else nvram boot-args 2>/dev/null | cut -f2-; fi
+}
 settle_arg_ok() {
-    local v; v=$(nvram boot-args 2>/dev/null | tr ' \t' '\n\n' | sed -n 's/^nvrmsettle=//p' | tail -1)
+    local v; v=$(boot_args_next | tr ' \t' '\n\n' | sed -n 's/^nvrmsettle=//p' | tail -1)
     [[ $v =~ ^[0-9]+$ ]] && ((v >= 5000))
 }
 fw_installed() { local f; for f in gsp_tu10x gsp_ga10x ucodes_tu10x ucodes_ga10x; do [[ -f $NM/nvfw/nvidia/$RM_VER/$f.bin ]] || return 1; done; }
