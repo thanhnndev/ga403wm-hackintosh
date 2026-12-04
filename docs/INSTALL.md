@@ -160,7 +160,13 @@ ESP:
 
 ## 7. NVIDIA driver (RTX 5060 + the OLED)
 
-Without it macOS has **no framebuffer** on this laptop (black screen after the boot logo).
+> **Current state (2026-12-04): this section is history.** Since 2026-11-04 the OLED runs on the Radeon 890M, and the RTX
+> 5060 runs NullMoth's NVIDIA driver **3.1** under the 890M stack, installed with `scripts/macos-install-nvidia-3.1.sh`
+> (never NullMoth's `uninstall.sh`: it deletes the 890M stack's RADV). Follow
+> [NVIDIA 3.1 under the 890M stack](https://github.com/thanhnndev/strix-890m-macos/blob/main/docs/INSTALL.md#nvidia-31-under-the-890m-stack)
+> in strix-890m-macos. The text below describes the macOS 15 setup with 1.14/1.15, when the OLED was driven by the RTX.
+
+Without it macOS had **no framebuffer** on this laptop on macOS 15 (black screen after the boot logo).
 
 * The driver is [NullMoth's NVIDIA driver](https://github.com/nullmoth/nvidia-macos-driver) (third-party, PolyForm
   Noncommercial: read its README and licence). **Use our fork for this laptop:**

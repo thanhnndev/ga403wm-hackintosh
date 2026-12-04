@@ -33,7 +33,7 @@
 | ✅ Input, USB, webcam | Keyboard, touchpad (on GPIO interrupts with a build of the upstream [VoodooGPIO PR #22](https://github.com/VoodooI2C/VoodooGPIO/pull/22), not included here; forced polling otherwise), USB, UVC camera |
 | ✅ Dev tools | Docker Desktop and the Android emulator (`RyzenHV`), iOS Simulator |
 | ✅ Shut down | Stays off |
-| ⚠️ Partly | Sleep / wake (passed 2026-11-07, not re-tested), RTX 5060 in Standard mode, HiDPI sizes, power and heat under heavy load |
+| ⚠️ Partly | Sleep / wake (passed 2026-11-07, not re-tested), RTX 5060 on NullMoth 3.1 (Metal and a compute test pass; apps opt in with `NVMTL_GPU=nvidia`, [guide](https://github.com/thanhnndev/strix-890m-macos/blob/main/docs/INSTALL.md#nvidia-31-under-the-890m-stack)), HiDPI sizes, power and heat under heavy load |
 | ❌ Not verified | HDR, headphone jack, SD card reader, AirDrop, hardware video encode |
 
 Every item with its date and evidence: [docs/STATE-AND-ROADMAP.md](docs/STATE-AND-ROADMAP.md).
@@ -44,9 +44,9 @@ Every item with its date and evidence: [docs/STATE-AND-ROADMAP.md](docs/STATE-AN
 |---|---|---|
 | [rog-control-macos](https://github.com/thanhnndev/rog-control-macos) | ROG Control app, `AsusWmi`, `AmdCppc`, `rogkeyd`, `StrixDgpuGate` | [rogcontrol-v0.6.1](https://github.com/thanhnndev/rog-control-macos/releases/tag/rogcontrol-v0.6.1) |
 | [mt7925-macos](https://github.com/thanhnndev/mt7925-macos) | MT7925 Wi-Fi and Bluetooth kexts | [v2.0-beta.1](https://github.com/thanhnndev/mt7925-macos/releases/tag/v2.0-beta.1), [bt-v1.2](https://github.com/thanhnndev/mt7925-macos/releases/tag/bt-v1.2) |
-| [nvidia-macos-driver](https://github.com/thanhnndev/nvidia-macos-driver) (fork of [nullmoth's](https://github.com/nullmoth/nvidia-macos-driver)) | Radeon 890M display and Metal driver (`NMXGPU`), PolyForm Noncommercial | [ga403wm-890m-out58](https://github.com/thanhnndev/nvidia-macos-driver/tree/ga403wm-890m-out58) (source tag); live: out-58 (`claude/integ-out58` f9dd05b6), NMXAccel e836fbeb, plugin aeebe156; branches listed in [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos#the-stack) |
+| [nvidia-macos-driver](https://github.com/thanhnndev/nvidia-macos-driver) (fork of [nullmoth's](https://github.com/nullmoth/nvidia-macos-driver)) | Radeon 890M display and Metal driver (`NMXGPU`), and NullMoth NVIDIA 3.1 with our `NVRM` 890M wait, PolyForm Noncommercial | [ga403wm-890m-out58](https://github.com/thanhnndev/nvidia-macos-driver/tree/ga403wm-890m-out58) (source tag); live: out-58 (`claude/integ-out58` f9dd05b6), NMXAccel e836fbeb, plugin a5995a03, translator 82626a1f, NVRM 3.1 f3ab5c29; tags listed in [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos#the-stack) |
 | [ryzen-hypervisor.framework](https://github.com/thanhnndev/ryzen-hypervisor.framework) (fork of [OverlordDev's](https://github.com/OverlordDev/ryzen-hypervisor.framework)) | AMD-V hypervisor for Docker and the Android emulator | [v0.7.25-ga403wm](https://github.com/thanhnndev/ryzen-hypervisor.framework/releases/tag/v0.7.25-ga403wm) (source) |
-| [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos) | **Start here for the Radeon 890M**: which driver runs, where each piece is built from, install / check / undo / build guide. Also the earlier research | [igpu-out58](https://github.com/thanhnndev/strix-890m-macos/releases/tag/igpu-out58) (BSD parts, scripts) |
+| [strix-890m-macos](https://github.com/thanhnndev/strix-890m-macos) | **Start here for the Radeon 890M**: which driver runs, where each piece is built from, install / check / undo / build guide. Also the earlier research | [igpu-out58-nv31](https://github.com/thanhnndev/strix-890m-macos/releases/tag/igpu-out58-nv31) (BSD parts, scripts) |
 
 This repository holds the OpenCore EFI reference (`efi/`, with placeholder serials), the docs, the 890M tools and the
 small kexts `ItlXhciKick` (USB lag fix), `StrixS0ix` (S0 sleep), `StrixSbxMap` (Safari WebGL) and `TapGuard`.
