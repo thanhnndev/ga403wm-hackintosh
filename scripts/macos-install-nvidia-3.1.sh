@@ -35,11 +35,13 @@ TAR_SHA=e59b3183c53c9946fd123613bb06536a4a5c587120cb5383e62db6f1f672e4a1   # Git
 RUN_SHA=29118e3abd08c07559bcca3d9c76238d039490af0362a2e5bcfcbe7204afd4b1   # package/fw_fetch.sh SHA_RUN
 RM_VER=620.70.06
 OLD_VER=2.7.1
-# live layering this script was written against (2026-12-04)
+# live layering this script was written against (2026-12-04). The two plugin pins gate only the start of an install
+# (override with PLUGIN_UUID=/XLATE_UUID=); every later check compares with the backup, so a plugin installed after this
+# script is expected and does not affect it. --undo does put the saved plugin and translator back.
 NMXGPU_UUID=03C5CA1F-7DD3-3066-93DF-55FA72BFBB85       # out-58
 NMXACCEL_UUID=724E18BD-CD93-3E4C-B16A-71CF819EB883
-PLUGIN_UUID=19C08B45-C293-3F2B-8DBB-119B28F61478
-XLATE_UUID=92E6DBDA-F7F3-37C4-803F-62C943858447
+PLUGIN_UUID=${PLUGIN_UUID:-19C08B45-C293-3F2B-8DBB-119B28F61478}
+XLATE_UUID=${XLATE_UUID:-92E6DBDA-F7F3-37C4-803F-62C943858447}
 WAIT_STR='890M wait: NMXAMDFB registered'
 
 E=/Library/Extensions; GB=/Library/GPUBundles; NM=/Library/NullMoth; LD=/Library/LaunchDaemons
@@ -141,6 +143,10 @@ restore() {  # <step dir>
     local S=$1 BK=$1/bk k j n
     [[ -f $S/bk-complete ]] || die "$S holds no complete backup"
     echo "== restoring the saved $OLD_VER layering from $S"
+    for n in NVMTLDriver libnvmtl_translate.dylib; do
+        [[ $(uuid_of "$B/Contents/MacOS/$n") == $(uuid_of "$BK/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/$n") ]] ||
+            echo "  note: $n $(uuid_of "$B/Contents/MacOS/$n") is replaced by the saved one; reinstall it afterwards if wanted"
+    done
     for k in $NVK; do swap_in "$BK/Extensions/$k.kext" "$E/$k.kext"; chown -R 0:0 "$E/$k.kext"; chmod -R go-w "$E/$k.kext"; done
     new_kexts_out "$S" removed-by-undo
     for n in NVMTLDriver.bundle NVIDIAShared.bundle nvmtl nvmtl-allow.txt; do swap_in "$BK/GPUBundles/$n" "$GB/$n"; done
@@ -159,7 +165,7 @@ restore() {  # <step dir>
     nvram -d "$GUID:nullmoth-ws-loop" 2>/dev/null || true
     sudo -u _windowserver /bin/test -r "$ALLOW" || die "WindowServer cannot read the restored allow list"
     for k in $NVK; do [[ $(kext_uuid "$E/$k.kext") == $(awk -v k="$k" '$1==k{print $2}' "$S/uuids.before") ]] || die "$k did not come back"; done
-    is_uuid "$B/Contents/MacOS/NVMTLDriver" "$PLUGIN_UUID" || die "the plugin did not come back"
+    is_uuid "$B/Contents/MacOS/NVMTLDriver" "$(uuid_of "$BK/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver")" || die "the plugin did not come back"
     echo "== relink"
     if has_str "$BK/AuxiliaryKernelExtensions.kc" "$WAIT_STR"; then relink "$S/linked.before" with-wait; else relink "$S/linked.before"; fi
     echo "restored; reboot to load it. The StrixSbxMap pins need: scripts/macos-install-strixsbxmap.sh --refresh (as your user)"
@@ -330,8 +336,9 @@ else
     if [[ $(nvram boot-args 2>/dev/null | cut -f2-) != $(cat "$STEP/bk/boot-args") ]]; then
         nvram boot-args="$(cat "$STEP/bk/boot-args")"; note "upstream changed the NVRAM boot-args; restored"
     fi
-    is_uuid "$B/Contents/MacOS/NVMTLDriver" "$PLUGIN_UUID" || die "the plugin is not ours after the merge"
-    is_uuid "$B/Contents/MacOS/libnvmtl_translate.dylib" "$XLATE_UUID" || die "the translator is not ours after the merge"
+    for n in NVMTLDriver libnvmtl_translate.dylib; do
+        is_uuid "$B/Contents/MacOS/$n" "$(uuid_of "$O/NVMTLDriver.bundle/Contents/MacOS/$n")" || die "$n is not the saved one after the merge"
+    done
     for p in libvulkan_radeon.dylib libdrm_amdgpu.1.dylib libdrm.2.dylib air-opt; do cmp -s "$O/nvmtl/$p" "$VK/$p" || die "$p is not ours"; done
     is_uuid "$E/NMXGPU.kext/Contents/MacOS/NMXGPU" "$NMXGPU_UUID" || die "NMXGPU changed"
     is_uuid "$E/NMXAccel.kext/Contents/MacOS/NMXAccel" "$NMXACCEL_UUID" || die "NMXAccel changed"
