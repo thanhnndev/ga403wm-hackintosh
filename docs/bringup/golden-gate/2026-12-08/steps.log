@@ -1,0 +1,686 @@
+== 2026-12-08 21:22:49 preflight
+STEP Checking this Mac for macOS 27
+OK   this Mac runs macOS 26; Golden Gate starts from macOS 15 or 26
+OK   NVIDIA card NVIDIA GeForce RTX 5060 Laptop GPU (2D59) is one the driver takes
+NOTE graphics path: nvidia
+OK   the startup files at /Volumes/ESP/EFI/OC are a 1401 build
+OK   room on the startup partition: 4992 MB free, 75 MB needed
+OK   room for macOS 27: 96 GB free, 92 GB needed
+OK   Golden Gate state: none
+OK   this macOS has the system tools the later steps use
+STEP Asking the lay-down step whether it can run here (dry run)
+STEP this machine
+OK   macOS 26.7.2, tools present
+STEP where the volumes go
+OK   disk1, 96 GB free, no volume named 'macOS 27', Preboot is disk1s5
+STEP the restore image from Apple
+NOTE not downloaded yet; Apple's server offers it: https://updates.cdn-apple.com/2026FallFCS/[UUID-1]/UniversalMac_27.2_26B123_Restore.ipsw (25.6 GB)
+OK   work folder /Library/Application Support/1401/golden-gate/laydown, 96 GB free, 49 GB needed
+NOTE no account is carried over: the new system starts at Setup Assistant
+NOTE no --kernel-collections: the volume will be complete except for them and will not start until they are placed
+NOTE dry run. With --apply this would: download and verify the restore image if needed; unpack the OS image
+NOTE (key from Apple's key address) and the Intel dyld cache; add the volumes 'macOS 27 - Data' and 'macOS 27';
+NOTE copy the OS onto 'macOS 27'; write the dyld cache in 4 KB form; lay Apple's data template, the firmlink
+NOTE folders and the account on the data volume; add the new group's folder to Preboot and run Apple's
+NOTE Preboot update; verify each step.
+RESULT dry
+STEP Asking the kernel collections step whether it can run here (dry run)
+STEP this machine
+OK   macOS 26.7.2, the needed system tools are present
+STEP the files beside this script
+OK   5 files present and unchanged
+STEP folders
+OK   out /Library/Application Support/1401/golden-gate/kernel-collections, work /Library/Application Support/1401/golden-gate/laydown
+STEP the Kernel Debug Kit
+NOTE No Kernel Debug Kit from Apple is installed for build 26B123. Falling back to a third party's copy of Apple's file: https://github.com/dortania/KdkSupportPkg/releases/download/26B123/Kernel_Debug_Kit_27.2_build_26B123.dmg (1.25 GB), checked against a pinned checksum. Apple's own kit: download 'Kernel Debug Kit 27.2 build 26B123' with your Apple ID from developer.apple.com/download/all, install it, and run this again (or give it with --kdk)
+OK   source chosen, 96 GB free
+NOTE dry run. With --apply this would: get and check the Kernel Debug Kit, open its package, lay the kernel and
+NOTE the listed extension files end to end, check both results, make the two collections with bspatch, compare
+NOTE them with the known checksums, place them in /Library/Application Support/1401/golden-gate/kernel-collections and remove everything else it made.
+RESULT dry
+NOTE macOS 27 has been started on one desktop PC so far. On a different board or processor generation it is untried and may not start; Cancel Golden Gate puts the startup files back, and the 1401 USB stick still starts macOS 26
+NOTE macOS 27 has not been run on NVIDIA GeForce RTX 5060 Laptop GPU yet (so far: NVIDIA GeForce RTX 5060 (2D05)). This is a beta: it may not start. macOS 27 with this kit has not been started on a PC with an AMD processor yet. macOS 27 with this kit has not been started on a laptop yet; its built-in screen and its switch between two graphics chips are untried. If macOS 27 does not reach its desktop, start macOS 26 from the 1401 USB stick and press Send logs there: 1401 reads the macOS 27 volume's logs from macOS 26, and that is how the failure reaches us
+OK   this Mac is ready for Golden Gate
+RESULT ok
+== 2026-12-08 21:22:54 stage
+STEP Staging the macOS 27 startup files beside the macOS 26 ones
+NOTE startup log: on (boot arguments: -v debug=0x104)
+built-in: PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)
+built-in: PciRoot(0x0)/Pci(0x2,0x3)/Pci(0x0,0x0)
+OK   macOS 27 startup files staged at EFI/OC-27-staged; this Mac still starts from EFI/OC
+NOTE model: Mac17,9 (MacBook Pro, board ID J714sAP, which Apple's Software Update keys its macOS 27 updates on). The model follows the kind of machine: a desktop is a Mac Studio, a laptop on built-in graphics a MacBook Air, a laptop with a graphics card a MacBook Pro
+NOTE graphics path: nvidia
+NOTE ForgedInvariant.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE HoRNDIS.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE ItlXhciKick.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE itlmt7925.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE itlmt7925Native.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE NullEthernet.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE Sinetek-rtsx.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE AmdCppc.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE MtkBtFw.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE AsusWmi.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE BtLeDlFix.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE StrixProbe.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE StrixAmp.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE StrixMetalGate.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE StrixHeadroom.kext was never run on macOS 27: it stays on macOS 26 and does not load on macOS 27
+NOTE not proven on macOS 27 yet, and on: SMCBatteryManager.kext BrightnessKeys.kext VoodooInput.kext VoodooGPIO.kext VoodooI2CServices.kext. If macOS 27 does not reach its desktop, start macOS 26 and turn them off there (Drivers on macOS 27), then send the logs
+NOTE kernel patches for macOS 27: 12 carried as they are (checked against this macOS 27 kernel), 1 replaced by the kit's own
+NOTE 4 kernel patch(es) of this PC were not checked against macOS 27 and stay off there: algrey | _cpuid_set_cpufamily | Force CPUFAMILY_INTEL_PENRYN | 11.3+; CaseySJ | probeBusGated | Disable 10 bit tags | 26.0+; laobamac | thread_invoke, thread_dispatch | Remove non-monotonic time panic | 26.4+; Strix | fq_codel_dq | clamp sojourn instead of panic on non-monotonic pkt_enq_time (HoRNDI
+NOTE driver package: in the kit with its installer install-driver.sh
+NOTE system package: in the kit with its installer install-system.sh
+NOTE next: get macOS 27 from Apple, then make the staged files the default when you are ready
+RESULT ok
+== 2026-12-08 21:24:57 collections
+STEP Checking that the kernel collections can be made (dry run)
+STEP this machine
+OK   macOS 26.7.2, the needed system tools are present
+STEP the files beside this script
+OK   5 files present and unchanged
+STEP folders
+OK   out /Library/Application Support/1401/golden-gate/kernel-collections, work /Library/Application Support/1401/golden-gate/laydown
+STEP the Kernel Debug Kit
+NOTE No Kernel Debug Kit from Apple is installed for build 26B123. Falling back to a third party's copy of Apple's file: https://github.com/dortania/KdkSupportPkg/releases/download/26B123/Kernel_Debug_Kit_27.2_build_26B123.dmg (1.25 GB), checked against a pinned checksum. Apple's own kit: download 'Kernel Debug Kit 27.2 build 26B123' with your Apple ID from developer.apple.com/download/all, install it, and run this again (or give it with --kdk)
+OK   source chosen, 99 GB free
+NOTE dry run. With --apply this would: get and check the Kernel Debug Kit, open its package, lay the kernel and
+NOTE the listed extension files end to end, check both results, make the two collections with bspatch, compare
+NOTE them with the known checksums, place them in /Library/Application Support/1401/golden-gate/kernel-collections and remove everything else it made.
+RESULT dry
+STEP Making the Intel kernel collections for macOS 27
+STEP this machine
+OK   macOS 26.7.2, the needed system tools are present
+STEP the files beside this script
+OK   5 files present and unchanged
+STEP folders
+OK   out /Library/Application Support/1401/golden-gate/kernel-collections, work /Library/Application Support/1401/golden-gate/laydown
+STEP the Kernel Debug Kit
+NOTE No Kernel Debug Kit from Apple is installed for build 26B123. Falling back to a third party's copy of Apple's file: https://github.com/dortania/KdkSupportPkg/releases/download/26B123/Kernel_Debug_Kit_27.2_build_26B123.dmg (1.25 GB), checked against a pinned checksum. Apple's own kit: download 'Kernel Debug Kit 27.2 build 26B123' with your Apple ID from developer.apple.com/download/all, install it, and run this again (or give it with --kdk)
+OK   source chosen, 99 GB free
+PLAN kdk-download:45 kdk-unpack:32 collections:23
+STEP get and check the kit
+PROGRESS kdk-download 0 0 1251288981
+PROGRESS kdk-download 1 21688320 1251288981
+PROGRESS kdk-download 2 32911360 1251288981
+PROGRESS kdk-download 3 42643456 1251288981
+PROGRESS kdk-download 4 55734272 1251288981
+PROGRESS kdk-download 5 65695744 1251288981
+PROGRESS kdk-download 6 76378112 1251288981
+PROGRESS kdk-download 7 87715840 1251288981
+PROGRESS kdk-download 9 113324032 1251288981
+PROGRESS kdk-download 10 133869568 1251288981
+PROGRESS kdk-download 11 144601088 1251288981
+PROGRESS kdk-download 12 155185152 1251288981
+PROGRESS kdk-download 13 170586112 1251288981
+PROGRESS kdk-download 15 188608512 1251288981
+PROGRESS kdk-download 16 209825792 1251288981
+PROGRESS kdk-download 18 229093376 1251288981
+PROGRESS kdk-download 19 248655872 1251288981
+PROGRESS kdk-download 21 264155136 1251288981
+PROGRESS kdk-download 22 281505792 1251288981
+PROGRESS kdk-download 23 298135552 1251288981
+PROGRESS kdk-download 24 310636544 1251288981
+PROGRESS kdk-download 25 320270336 1251288981
+PROGRESS kdk-download 27 338096128 1251288981
+PROGRESS kdk-download 28 356921344 1251288981
+PROGRESS kdk-download 30 376598528 1251288981
+PROGRESS kdk-download 31 397242368 1251288981
+PROGRESS kdk-download 32 408940544 1251288981
+PROGRESS kdk-download 34 425979904 1251288981
+PROGRESS kdk-download 35 438267904 1251288981
+PROGRESS kdk-download 36 451293184 1251288981
+PROGRESS kdk-download 37 470872064 1251288981
+PROGRESS kdk-download 39 492630016 1251288981
+PROGRESS kdk-download 40 508293120 1251288981
+PROGRESS kdk-download 41 518778880 1251288981
+PROGRESS kdk-download 42 535392256 1251288981
+PROGRESS kdk-download 43 548302848 1251288981
+PROGRESS kdk-download 44 561033216 1251288981
+PROGRESS kdk-download 46 576172032 1251288981
+PROGRESS kdk-download 47 591998976 1251288981
+PROGRESS kdk-download 48 602632192 1251288981
+PROGRESS kdk-download 49 617541632 1251288981
+PROGRESS kdk-download 50 626585600 1251288981
+PROGRESS kdk-download 51 640790528 1251288981
+PROGRESS kdk-download 52 659435520 1251288981
+PROGRESS kdk-download 53 669544448 1251288981
+PROGRESS kdk-download 54 685010944 1251288981
+PROGRESS kdk-download 55 700313600 1251288981
+PROGRESS kdk-download 57 721825792 1251288981
+PROGRESS kdk-download 59 742375424 1251288981
+PROGRESS kdk-download 60 759525376 1251288981
+PROGRESS kdk-download 63 792948736 1251288981
+PROGRESS kdk-download 66 828600320 1251288981
+PROGRESS kdk-download 68 859451392 1251288981
+PROGRESS kdk-download 71 892186624 1251288981
+PROGRESS kdk-download 73 923287552 1251288981
+PROGRESS kdk-download 76 952758272 1251288981
+PROGRESS kdk-download 77 968060928 1251288981
+PROGRESS kdk-download 78 985559040 1251288981
+PROGRESS kdk-download 80 1007300608 1251288981
+PROGRESS kdk-download 81 1023897600 1251288981
+PROGRESS kdk-download 82 1026879488 1251288981
+PROGRESS kdk-download 83 1040756736 1251288981
+PROGRESS kdk-download 84 1057337344 1251288981
+PROGRESS kdk-download 85 1064333312 1251288981
+PROGRESS kdk-download 86 1076260864 1251288981
+PROGRESS kdk-download 87 1097904128 1251288981
+PROGRESS kdk-download 89 1116106752 1251288981
+PROGRESS kdk-download 90 1133621248 1251288981
+PROGRESS kdk-download 92 1153593344 1251288981
+PROGRESS kdk-download 94 1177202688 1251288981
+PROGRESS kdk-download 95 1198632960 1251288981
+PROGRESS kdk-download 97 1217851392 1251288981
+PROGRESS kdk-download 98 1236021248 1251288981
+PROGRESS kdk-download 100 1251288981 1251288981
+OK   downloaded kit has the pinned sha256
+PROGRESS kdk-unpack 0 0 5537808384
+PROGRESS kdk-unpack 9 514863104 5537808384
+PROGRESS kdk-unpack 21 1176117248 5537808384
+PROGRESS kdk-unpack 42 2333888512 5537808384
+PROGRESS kdk-unpack 78 4334231552 5537808384
+PROGRESS kdk-unpack 100 5537808384 5537808384
+OK   the kit's kernel is the macOS 27.2 (26B123) Intel kernel
+PROGRESS collections 0 0 0
+STEP the boot collection
+PROGRESS collections 35 0 0
+PROGRESS collections 70 0 0
+OK   BootKernelExtensions.kc has the known checksum
+STEP the sys collection
+PROGRESS collections 85 0 0
+OK   SystemKernelExtensions.kc has the known checksum
+STEP place
+PROGRESS collections 100 0 0
+OK   BootKernelExtensions.kc and SystemKernelExtensions.kc are in /Library/Application Support/1401/golden-gate/kernel-collections
+RESULT ok
+OK   the kernel collections are in /Library/Application Support/1401/golden-gate/kernel-collections
+RESULT ok
+== 2026-12-08 21:28:32 installer
+STEP Checking that macOS 27 can be laid down (dry run)
+STEP this machine
+OK   macOS 26.7.2, tools present
+STEP where the volumes go
+OK   disk1, 97 GB free, no volume named 'macOS 27', Preboot is disk1s5
+STEP the restore image from Apple
+NOTE not downloaded yet; Apple's server offers it: https://updates.cdn-apple.com/2026FallFCS/[UUID-1]/UniversalMac_27.2_26B123_Restore.ipsw (25.6 GB)
+OK   work folder /Library/Application Support/1401/golden-gate/laydown, 97 GB free, 49 GB needed
+NOTE no account is carried over: the new system starts at Setup Assistant
+OK   Intel kernel collections given
+NOTE dry run. With --apply this would: download and verify the restore image if needed; unpack the OS image
+NOTE (key from Apple's key address) and the Intel dyld cache; add the volumes 'macOS 27 - Data' and 'macOS 27';
+NOTE copy the OS onto 'macOS 27'; write the dyld cache in 4 KB form; lay Apple's data template, the firmlink
+NOTE folders and the account on the data volume; add the new group's folder to Preboot and run Apple's
+NOTE Preboot update; verify each step.
+RESULT dry
+STEP Laying macOS 27 down on its own volumes (downloads Apple's restore image, about 26 GB)
+STEP this machine
+OK   macOS 26.7.2, tools present
+STEP where the volumes go
+OK   disk1, 97 GB free, no volume named 'macOS 27', Preboot is disk1s5
+STEP the restore image from Apple
+NOTE not downloaded yet; Apple's server offers it: https://updates.cdn-apple.com/2026FallFCS/[UUID-1]/UniversalMac_27.2_26B123_Restore.ipsw (25.6 GB)
+OK   work folder /Library/Application Support/1401/golden-gate/laydown, 97 GB free, 49 GB needed
+NOTE no account is carried over: the new system starts at Setup Assistant
+OK   Intel kernel collections given
+PLAN image-download:60 image-verify:6 image-unpack:4 copy-system:26 data-volume:1 dyld-cache:2 preboot:1
+STEP download and verify
+PROGRESS image-download 0 0 25595669503
+PROGRESS image-download 1 262242304 25595669503
+PROGRESS image-download 2 517046272 25595669503
+PROGRESS image-download 3 778174464 25595669503
+PROGRESS image-download 4 1032830976 25595669503
+PROGRESS image-download 5 1293582336 25595669503
+PROGRESS image-download 6 1541668864 25595669503
+PROGRESS image-download 7 1805418496 25595669503
+PROGRESS image-download 8 2054619136 25595669503
+PROGRESS image-download 9 2306703360 25595669503
+PROGRESS image-download 10 2580054016 25595669503
+PROGRESS image-download 11 2830860288 25595669503
+PROGRESS image-download 12 3075096576 25595669503
+PROGRESS image-download 13 3342221312 25595669503
+PROGRESS image-download 14 3590242304 25595669503
+PROGRESS image-download 15 3847557120 25595669503
+PROGRESS image-download 16 4103245824 25595669503
+curl: (28) Operation too slow. Less than 1024 bytes/sec transferred the last 120 seconds
+PROGRESS image-download 17 4393848832 25595669503
+PROGRESS image-download 18 4641771520 25595669503
+PROGRESS image-download 19 4885401600 25595669503
+PROGRESS image-download 20 5134438400 25595669503
+PROGRESS image-download 21 5378113536 25595669503
+PROGRESS image-download 22 5651628032 25595669503
+PROGRESS image-download 23 5911105536 25595669503
+PROGRESS image-download 24 6163075072 25595669503
+PROGRESS image-download 25 6423695360 25595669503
+PROGRESS image-download 26 6664716288 25595669503
+PROGRESS image-download 27 6915588096 25595669503
+PROGRESS image-download 28 7167725568 25595669503
+PROGRESS image-download 29 7464914944 25595669503
+PROGRESS image-download 30 7715442688 25595669503
+PROGRESS image-download 31 7972519936 25595669503
+PROGRESS image-download 32 8223674368 25595669503
+PROGRESS image-download 33 8482111488 25595669503
+PROGRESS image-download 34 8732561408 25595669503
+PROGRESS image-download 35 8986726400 25595669503
+PROGRESS image-download 36 9233317888 25595669503
+PROGRESS image-download 37 9487912960 25595669503
+PROGRESS image-download 38 9735426048 25595669503
+PROGRESS image-download 39 9989754880 25595669503
+PROGRESS image-download 40 10299281408 25595669503
+PROGRESS image-download 41 10553643008 25595669503
+PROGRESS image-download 42 10798043136 25595669503
+PROGRESS image-download 43 11040772096 25595669503
+PROGRESS image-download 44 11291607040 25595669503
+PROGRESS image-download 45 11534585856 25595669503
+PROGRESS image-download 46 11787964416 25595669503
+PROGRESS image-download 47 12093968384 25595669503
+PROGRESS image-download 48 12347101184 25595669503
+PROGRESS image-download 49 12583043072 25595669503
+PROGRESS image-download 50 12851826688 25595669503
+PROGRESS image-download 51 13086838784 25595669503
+PROGRESS image-download 52 13312585728 25595669503
+PROGRESS image-download 53 13586468864 25595669503
+PROGRESS image-download 54 13827772416 25595669503
+PROGRESS image-download 55 14123499520 25595669503
+PROGRESS image-download 56 14361120768 25595669503
+PROGRESS image-download 57 14633291776 25595669503
+PROGRESS image-download 58 14875201536 25595669503
+PROGRESS image-download 59 15150108672 25595669503
+PROGRESS image-download 60 15391985664 25595669503
+PROGRESS image-download 61 15615184896 25595669503
+PROGRESS image-download 62 15889108992 25595669503
+PROGRESS image-download 63 16125415424 25595669503
+PROGRESS image-download 64 16409284608 25595669503
+PROGRESS image-download 65 16670085120 25595669503
+PROGRESS image-download 66 16894365696 25595669503
+PROGRESS image-download 67 17158115328 25595669503
+PROGRESS image-download 68 17424744448 25595669503
+PROGRESS image-download 69 17674588160 25595669503
+PROGRESS image-download 70 17945804800 25595669503
+PROGRESS image-download 71 18199793664 25595669503
+PROGRESS image-download 72 18448629760 25595669503
+PROGRESS image-download 73 18698162176 25595669503
+PROGRESS image-download 74 18998104064 25595669503
+PROGRESS image-download 75 19221561344 25595669503
+PROGRESS image-download 76 19499126784 25595669503
+PROGRESS image-download 77 19749572608 25595669503
+PROGRESS image-download 78 19984224256 25595669503
+PROGRESS image-download 79 20280315904 25595669503
+PROGRESS image-download 80 20511653888 25595669503
+PROGRESS image-download 81 20745158656 25595669503
+PROGRESS image-download 82 21027328000 25595669503
+PROGRESS image-download 83 21251198976 25595669503
+PROGRESS image-download 84 21513076736 25595669503
+PROGRESS image-download 85 21766311936 25595669503
+PROGRESS image-download 86 22012776448 25595669503
+PROGRESS image-download 87 22286139392 25595669503
+PROGRESS image-download 88 22585151488 25595669503
+PROGRESS image-download 89 22811455488 25595669503
+PROGRESS image-download 90 23053832192 25595669503
+PROGRESS image-download 91 23311044608 25595669503
+PROGRESS image-download 92 23551905792 25595669503
+PROGRESS image-download 93 23813771264 25595669503
+PROGRESS image-download 94 24090529792 25595669503
+PROGRESS image-download 95 24335388672 25595669503
+PROGRESS image-download 96 24578969600 25595669503
+PROGRESS image-download 97 24850354176 25595669503
+PROGRESS image-download 98 25128751104 25595669503
+PROGRESS image-download 99 25352400896 25595669503
+PROGRESS image-download 100 25595669503 25595669503
+PROGRESS image-verify 0 0 25595669503
+PROGRESS image-verify 100 25595669503 25595669503
+OK   sha256 matches
+STEP read the image's own manifest
+OK   build 26B123; OS image 141-12228-170.dmg.aea; Intel dyld cache image 141-12278-173.dmg
+STEP unpack the OS image
+PROGRESS image-unpack 0 0 20774387712
+PROGRESS image-unpack 3 792723456 20774387712
+PROGRESS image-unpack 6 1386217472 20774387712
+PROGRESS image-unpack 10 2275409920 20774387712
+PROGRESS image-unpack 13 2865758208 20774387712
+PROGRESS image-unpack 15 3256614912 20774387712
+PROGRESS image-unpack 17 3679453184 20774387712
+PROGRESS image-unpack 20 4214226944 20774387712
+PROGRESS image-unpack 22 4771020800 20774387712
+PROGRESS image-unpack 25 5298454528 20774387712
+PROGRESS image-unpack 28 5823004672 20774387712
+PROGRESS image-unpack 31 6445596672 20774387712
+PROGRESS image-unpack 33 7043284992 20774387712
+PROGRESS image-unpack 36 7632584704 20774387712
+PROGRESS image-unpack 39 8234729472 20774387712
+PROGRESS image-unpack 42 8845787136 20774387712
+PROGRESS image-unpack 45 9488564224 20774387712
+PROGRESS image-unpack 48 10115612672 20774387712
+PROGRESS image-unpack 52 10876878848 20774387712
+PROGRESS image-unpack 55 11526995968 20774387712
+PROGRESS image-unpack 58 12102664192 20774387712
+PROGRESS image-unpack 61 12728664064 20774387712
+PROGRESS image-unpack 64 13368295424 20774387712
+PROGRESS image-unpack 67 14026801152 20774387712
+OK   OS image unpacked (13 GB)
+STEP unpack the Intel dyld cache image
+PROGRESS image-unpack 70 14609285120 20774387712
+PROGRESS image-unpack 71 14909308928 20774387712
+PROGRESS image-unpack 72 15089074176 20774387712
+PROGRESS image-unpack 73 15255994368 20774387712
+PROGRESS image-unpack 74 15439822848 20774387712
+PROGRESS image-unpack 75 15621881856 20774387712
+PROGRESS image-unpack 76 15805513728 20774387712
+PROGRESS image-unpack 77 16169959424 20774387712
+PROGRESS image-unpack 78 16345202688 20774387712
+PROGRESS image-unpack 79 16539910144 20774387712
+PROGRESS image-unpack 80 16725508096 20774387712
+PROGRESS image-unpack 81 16911630336 20774387712
+PROGRESS image-unpack 82 17100570624 20774387712
+PROGRESS image-unpack 83 17278042112 20774387712
+PROGRESS image-unpack 84 17464295424 20774387712
+PROGRESS image-unpack 85 17816551424 20774387712
+PROGRESS image-unpack 86 17998020608 20774387712
+PROGRESS image-unpack 87 18178637824 20774387712
+PROGRESS image-unpack 88 18374262784 20774387712
+PROGRESS image-unpack 89 18579914752 20774387712
+PROGRESS image-unpack 90 18772131840 20774387712
+PROGRESS image-unpack 91 18970443776 20774387712
+PROGRESS image-unpack 92 19178061824 20774387712
+PROGRESS image-unpack 93 19378077696 20774387712
+PROGRESS image-unpack 94 19598540800 20774387712
+PROGRESS image-unpack 95 19831259136 20774387712
+PROGRESS image-unpack 96 20056375296 20774387712
+PROGRESS image-unpack 97 20278935552 20774387712
+PROGRESS image-unpack 98 20483211264 20774387712
+PROGRESS image-unpack 99 20716519424 20774387712
+OK   unpacked
+PROGRESS image-unpack 100 20774387712 20774387712
+STEP look inside the OS image
+OK   macOS 27.2 (26B123), Intel kernel present, 19 firmlinks, 12 GB
+STEP add the two volumes
+OK   data disk1s8, system disk1s9
+STEP copy the OS onto disk1s9
+PROGRESS copy-system 1 0 13697830912
+PROGRESS copy-system 100 13697830912 13697830912
+OK   restored and compared: 517293 entries, build 26B123, 18 firmlink folders with their attribute, group [UUID-2]
+STEP the data volume
+PROGRESS data-volume 0 0 0
+OK   19 firmlink targets present; data template laid (19290 entries)
+STEP post-login Setup Assistant
+RESULT skipbuddy users=0 written=0 had-record=0 skipped=0
+STEP services that are switched off
+OK   7 services off
+PROGRESS data-volume 100 0 0
+STEP the Intel dyld cache
+PROGRESS dyld-cache 0 0 6865067392
+PROGRESS dyld-cache 13 916013056 6865067392
+PROGRESS dyld-cache 28 1926037504 6865067392
+PROGRESS dyld-cache 42 2915074048 6865067392
+PROGRESS dyld-cache 56 3857612800 6865067392
+PROGRESS dyld-cache 69 4747804672 6865067392
+PROGRESS dyld-cache 84 5791842304 6865067392
+PROGRESS dyld-cache 99 6861717504 6865067392
+PROGRESS dyld-cache 99 6863801028 6865067392
+PROGRESS dyld-cache 100 6865067392 6865067392
+OK   9 files in System/Library/dyld; the cache files carry 4 KB signatures and unchanged contents
+OK   DriverKit cache made from Apple's own file in the restore image (8 patches, 4 KB signature)
+STEP Intel kernel collections
+OK   placed on the system volume
+STEP Preboot
+PROGRESS preboot 0 0 0
+NOTE boot.efi 583~6005 md5 0becaee70846b006fd30f6b0f5958e0e
+OK   folder [UUID-2] added to Preboot (disk1s5); Apple's Preboot update rc 0
+OK   7 cache links under Preboot Cryptexes/Rosetta
+STEP the OS and App cryptex content
+OK   OS cryptex: 6672 files beside their place on Preboot
+OK   App cryptex: 2664 files beside their place on Preboot
+PROGRESS preboot 100 0 0
+STEP result
+OK   macOS 27.2 (26B123) is on 'macOS 27' (disk1s9) with data volume 'macOS 27 - Data' (disk1s8), group [UUID-2]
+NOTE not done here, needed before it starts:
+NOTE   - the kit's system installer and its driver installer (Golden Gate finish)
+NOTE   - the macOS 27 boot loader configuration (Golden Gate stage and activate)
+RESULT ok
+OK   macOS 27 is on its own volumes. Next: Set up macOS 27 (the system package and the driver), before its first start
+RESULT ok
+== 2026-12-08 22:10:00 finish
+OK   the macOS 27 kernel collections are this kit's
+STEP Checking the macOS 27 system install (dry run)
+== 1. the kit is intact
+  ok
+== 2. the interpreter in /usr/libexec/a2x
+  would run: mkdir -p /Volumes/macOS 27/usr/libexec/a2x
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xhost-cat
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xpre.dylib
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xresp
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xhost-mac
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xhost
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xlaunch
+  would run: mkdir -p /Volumes/macOS 27 - Data/Library/NullMoth/a2x
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/a2x/board
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xroute
+  would place: /Volumes/macOS 27/usr/libexec/a2x/mkroute.sh
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xhost-mac.unsigned
+  would place: /Volumes/macOS 27/usr/libexec/a2x/a2xhost-cat.unsigned
+  would run: mkdir -p /Volumes/macOS 27 - Data/Library/NullMoth/lib/arm2x86
+  would run: chown root:wheel /Volumes/macOS 27 - Data/Library/NullMoth /Volumes/macOS 27 - Data/Library/NullMoth/lib /Volumes/macOS 27 - Data/Library/NullMoth/lib/arm2x86
+  would run: chmod 755 /Volumes/macOS 27 - Data/Library/NullMoth /Volumes/macOS 27 - Data/Library/NullMoth/lib /Volumes/macOS 27 - Data/Library/NullMoth/lib/arm2x86
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/lib/arm2x86/libc++.1.0.dylib
+  would run: rm -rf /Volumes/macOS 27 - Data/usr/local/lib/arm2x86
+  would place: /Volumes/macOS 27/usr/libexec/a2x/libcsfill.dylib
+  would place: /Volumes/macOS 27/usr/libexec/a2x/guestset
+  would place: /Volumes/macOS 27/usr/libexec/a2x/cacheset.sh
+  would place: /Volumes/macOS 27/usr/libexec/a2x/cacheset.list
+  would edit: /System/Library/LaunchAgents/com.apple.corespotlightd.plist
+  would edit: /System/Library/LaunchAgents/com.apple.managedcorespotlightd.plist
+== 3. boot-time bring-up
+  would run: mkdir -p /Volumes/macOS 27 - Data/Library/NullMoth/bringup /Volumes/macOS 27 - Data/Library/NullMoth/libexec /Volumes/macOS 27 - Data/Library/LaunchDaemons
+  would run: mkdir -p /Volumes/macOS 27 - Data/private/var/tmp/a2x-reports
+  would run: chown -h root:wheel /Volumes/macOS 27 - Data/private/var/tmp/a2x-reports
+  would run: chmod -h 1733 /Volumes/macOS 27 - Data/private/var/tmp/a2x-reports
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/nvload.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/ws-gate.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/lw-gate.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/cryptex-place.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/start-report.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/spotlight-own.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/nvgo
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/wsready
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/libexec/a2x-keepalive.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/libexec/a2x-userapps.sh
+  would run: rm -f /Volumes/macOS 27 - Data/usr/local/libexec/a2x-keepalive.sh /Volumes/macOS 27 - Data/usr/local/libexec/a2x-userapps.sh
+  would place: /Volumes/macOS 27 - Data/Library/LaunchDaemons/com.nullmoth.a2xarm.plist
+  would place: /Volumes/macOS 27 - Data/Library/LaunchDaemons/com.nullmoth.a2xuserapps.plist
+  would place: /Volumes/macOS 27 - Data/Library/LaunchDaemons/com.nullmoth.bringup.auxload.plist
+  would place: /Volumes/macOS 27 - Data/Library/LaunchDaemons/com.nullmoth.keepdisplayawake.boot.plist
+  would place: /Volumes/macOS 27 - Data/Library/LaunchDaemons/com.nullmoth.startreport.plist
+  would place: /Volumes/macOS 27 - Data/Library/LaunchDaemons/com.nullmoth.spotlightown.plist
+  would run: mkdir -p /Volumes/macOS 27 - Data/Library/NullMoth/menubar /Volumes/macOS 27 - Data/Library/LaunchAgents
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/menubar/NullMoth Menu Bar
+  would place: /Volumes/macOS 27 - Data/Library/LaunchAgents/com.nullmoth.menubar-guard.plist
+  would place: /Volumes/macOS 27 - Data/Library/LaunchAgents/com.nullmoth.intel-unsupported.plist
+== 3b. Apple's own macOS updates are not downloaded or installed by themselves
+  would place: /Volumes/macOS 27 - Data/Library/Preferences/com.apple.SoftwareUpdate.plist
+== 3a. two files macOS 27 needs on an Intel PC and does not have
+  DriverKit cache: in place and the recipe's file; kept
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/lib/charging-init.dylib
+== 3b. the window server and the login window start through the gates
+  would edit: /System/Library/LaunchDaemons/com.apple.WindowServer.plist
+  would edit: /System/Library/LaunchDaemons/com.apple.loginwindow.plist
+== 3c. Wi-Fi joins do not wait on a service nobody answers
+  would edit: /System/Library/LaunchDaemons/com.apple.configd.plist
+== 3d. a framework file stock macOS does not have
+  not there (as on stock): /System/Library/PrivateFrameworks/SPMirrorEntities.framework/Versions/A/SPMirrorEntities
+== 3e. Bluetooth keyboards and mice pair on a USB Bluetooth adapter
+  would set Stack:force1M in /private/var/root/Library/Preferences/com.apple.MobileBluetooth.debug.plist
+== 4. stock: Apple's programs stay Apple's
+originals: 0 routes from earlier installs, 0 with Apple's file kept, 0 to make, 0 failed
+stock: 0 Apple programs kept from earlier installs, 0 already Apple's, 0 to put back, 0 failed
+== 4b. programs that keep a route
+  would route /usr/sbin/system_profiler
+  would route /usr/libexec/lsd
+  would route /usr/libexec/hybridsearchd
+  would route /System/Library/CoreServices/talagentd
+  would route /System/Library/CoreServices/diagnostics_agent
+  would route /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+routes kept: 0 made, 0 failed
+== 5. not done by this script
+  the exec-hook kernel extension and the NVIDIA kernel extensions load through the boot loader (1401 builds that)
+  the NVIDIA driver bundle and its settings come from the driver package
+dry run finished; nothing was changed. Run again with --apply to install.
+STEP Checking the macOS 27 driver install (dry run)
+== 0. which kernel collection: standard, or the experimental Maxwell/Pascal one
+  the standard collection (no Maxwell or Pascal card)
+== 1. the driver files match MANIFEST
+  firmware: 620.70.06 (the kit's NVRM reads it from there)
+  ok: 66 files, 2 links
+== 1b. the kernel collections
+== 1c. the auxiliary kernel collection is one file for every package
+== 2. the driver's files
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NMXAudio.kext/Contents/Info.plist
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NMXAudio.kext/Contents/MacOS/NMXAudio
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NVAccel.kext/Contents/Info.plist
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NVAccel.kext/Contents/MacOS/NVAccel
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NVRMAGDC.kext/Contents/Info.plist
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NVRMAGDC.kext/Contents/MacOS/NVRMAGDC
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NVRMFB.kext/Contents/Info.plist
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/NVRMFB.kext/Contents/MacOS/NVRMFB
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Info.plist
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/air-runtime/libLLVM.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/air-runtime/libzstd.1.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvdec_h264.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvdec_h264_t2d.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvdec_hevc.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvenc_h264.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvenc_h264_ga10x.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvenc_h264_tu10x.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvenc_hevc.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvenc_hevc_ga10x.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvenc_hevc_tu10x.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvencvt.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/libnvmtl_translate.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/nvmtl-air-dis
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/air-runtime/LLVM-LICENSE.txt
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/air-runtime/ZSTD-COPYING.txt
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/air-runtime/ZSTD-LICENSE.txt
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/7053d26dbf59f56798e53113c52344816b064bb92481b6c97a23cec42bef8411/b48c6ed68b075f37ad1a8da1b546653ad82bc52ac8893d189126499a213054c0.bin
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/7053d26dbf59f56798e53113c52344816b064bb92481b6c97a23cec42bef8411/f57dbc51514cd002b55f35f0cee3cd5257984c69359cc31142bec5a037aff574.json
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/7b43e80908f07c7505788a05d8f6a6c6cbf90869c74ea71a3a5896cd27db46d9/25842d8e404d1dbdbeaa0544184043e86bac03bf77829150fc86219697f18e73.bin
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/7b43e80908f07c7505788a05d8f6a6c6cbf90869c74ea71a3a5896cd27db46d9/727c1e414b34819f8cb5128891a7fb1e412fe7d75bbbdd108d021ebd490df155.json
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/da7460951b6b725efd25a53eb209e5116c5037ef50f7bdcbf53d4e331042151b/23ff3c0aa101bc9494f1e81e9e959238236cf749408e68a6005f9e2334f36251.bin
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/da7460951b6b725efd25a53eb209e5116c5037ef50f7bdcbf53d4e331042151b/478238e169698bc23395be371c6668ec6a36f9f3fc006a823a426cdac97f517b.json
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/da7460951b6b725efd25a53eb209e5116c5037ef50f7bdcbf53d4e331042151b/9ed3f2fed98fb8f5a156ac867c3e4513c7a1f964c6259393c5a80b508417a95d.json
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/Resources/sass/ccc3ebcdcc4f5414d79c3341f3093115545b12d0d4b56039f45e7d55fb807e37/da7460951b6b725efd25a53eb209e5116c5037ef50f7bdcbf53d4e331042151b/b07483b9852045b7735d9f489910b2c2259dd9b3d2cb18360a298db9d120987d.bin
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/NVMTLDriver.bundle/Contents/_CodeSignature/CodeResources
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/nvmtl-allow.txt
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/nvmtl/libvulkan.1.4.362.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/nvmtl/libvulkan.1.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/nvmtl/libvulkan.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/nvmtl/libvulkan_nouveau.dylib
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/nvmtl/nvk_icd.json
+  would place: /Volumes/macOS 27 - Data/Library/GPUBundles/nvmtl/nvrm610.conf
+  would place: /Volumes/macOS 27 - Data/Library/KernelCollections/AuxiliaryKernelExtensions.kc
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/nvfw/nvidia/620.70.06/gsp_ga10x.bin
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/nvfw/nvidia/620.70.06/gsp_tu10x.bin
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/nvfw/nvidia/620.70.06/ucodes_ga10x.bin
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/nvfw/nvidia/620.70.06/ucodes_tu10x.bin
+  would place: /Volumes/macOS 27/usr/share/nvfw/nvidia/620.70.06/gsp_ga10x.bin
+  would place: /Volumes/macOS 27/usr/share/nvfw/nvidia/620.70.06/gsp_tu10x.bin
+  would place: /Volumes/macOS 27/usr/share/nvfw/nvidia/620.70.06/ucodes_ga10x.bin
+  would place: /Volumes/macOS 27/usr/share/nvfw/nvidia/620.70.06/ucodes_tu10x.bin
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/bringup/explicit-load.skip
+  would place: /Volumes/macOS 27 - Data/Library/Application Support/RTW89/Firmware/rtw89/rtw8922a_fw-2.bin
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/RTW89Bridge.kext/Contents/Info.plist
+  would place: /Volumes/macOS 27 - Data/Library/Application Support/RTW89/Firmware/rtw89/rtw8922a_fw-1.bin
+  would place: /Volumes/macOS 27 - Data/Library/LaunchDaemons/com.nullmoth.wifi-bringup.plist
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/RTW89Wifi.kext/Contents/Info.plist
+  would place: /Volumes/macOS 27 - Data/Library/Application Support/RTW89/Firmware/rtw89/rtw8922a_fw-4.bin
+  would place: /Volumes/macOS 27 - Data/Library/Application Support/RTW89/Firmware/rtw89/rtw8922a_fw-3.bin
+  would place: /Volumes/macOS 27 - Data/Library/Application Support/RTW89/Firmware/LICENCE.rtlwifi_firmware.txt
+  would place: /Volumes/macOS 27 - Data/Library/Application Support/RTW89/Firmware/rtw89/rtw8922a_fw.bin
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/wifi/rtw89-bringup.sh
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/wifi/rtw89d
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/wifi/rtwdbg
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/RTW89Bridge.kext/Contents/MacOS/RTW89Bridge
+  would place: /Volumes/macOS 27 - Data/Library/NullMoth/wifi/loadkc.bin
+  would place: /Volumes/macOS 27 - Data/Library/Extensions/RTW89Wifi.kext/Contents/MacOS/RTW89Wifi
+driver files: 68 listed, 0 already current, 68 to place (4 on the system volume, 64 on the data volume)
+== 2a. the Maxwell/Pascal extensions an earlier install placed
+== 2b. the auxiliary collection loader (the kit's own name: com.nullmoth.auxkcload)
+  would place /Library/NullMoth/bringup/auxkcload and /System/Library/LaunchDaemons/com.nullmoth.auxkcload.plist
+== 3. NVIDIAShared.bundle and nvmtl/air-opt are not part of this driver
+  not installed: /Library/GPUBundles/NVIDIAShared.bundle
+  not installed: /Library/GPUBundles/nvmtl/air-opt
+== 3b. saved icon images
+  nothing to do
+== 3c. Local AI (only when asked for: --local-ai)
+  not asked for; this package carries it (--local-ai stages it)
+== 4. not done by this script
+  NVRM.kext is injected by the boot loader (1401 builds that); the interpreter and routes come from install-system.sh
+  the auxiliary kernel collection is placed as built, not rebuilt: it is only known to load on the machine it was built on
+dry run finished; nothing was changed. Run again with --apply to install.
+STEP Installing the macOS 27 system package
+== 1. the kit is intact
+  ok
+== 2. the interpreter in /usr/libexec/a2x
+edited /System/Library/LaunchAgents/com.apple.corespotlightd.plist
+edited /System/Library/LaunchAgents/com.apple.managedcorespotlightd.plist
+== 3. boot-time bring-up
+== 3b. Apple's own macOS updates are not downloaded or installed by themselves
+placed /Library/Preferences/com.apple.SoftwareUpdate.plist
+== 3a. two files macOS 27 needs on an Intel PC and does not have
+  DriverKit cache: in place and the recipe's file; kept
+placed /Library/NullMoth/lib/charging-init.dylib
+== 3b. the window server and the login window start through the gates
+edited /System/Library/LaunchDaemons/com.apple.WindowServer.plist
+edited /System/Library/LaunchDaemons/com.apple.loginwindow.plist
+== 3c. Wi-Fi joins do not wait on a service nobody answers
+edited /System/Library/LaunchDaemons/com.apple.configd.plist
+== 3d. a framework file stock macOS does not have
+  not there (as on stock): /System/Library/PrivateFrameworks/SPMirrorEntities.framework/Versions/A/SPMirrorEntities
+== 3e. Bluetooth keyboards and mice pair on a USB Bluetooth adapter
+set Stack:force1M in /private/var/root/Library/Preferences/com.apple.MobileBluetooth.debug.plist
+== 4. stock: Apple's programs stay Apple's
+originals: 0 routes from earlier installs, 0 with Apple's file kept, 0 made, 0 failed
+stock: 0 Apple programs kept from earlier installs, 0 already Apple's, 0 put back, 0 failed
+== 4b. programs that keep a route
+routes kept: 6 made, 0 failed
+== 5. not done by this script
+  the exec-hook kernel extension and the NVIDIA kernel extensions load through the boot loader (1401 builds that)
+  the NVIDIA driver bundle and its settings come from the driver package
+BACKUP the files this install replaced are kept in /Library/NullMoth/backups/system-20261208-221054
+installed; restart to finish
+OK   start reports from macOS 27: off
+STEP Installing the macOS 27 driver
+== 0. which kernel collection: standard, or the experimental Maxwell/Pascal one
+  the standard collection (no Maxwell or Pascal card)
+== 1. the driver files match MANIFEST
+  firmware: 620.70.06 (the kit's NVRM reads it from there)
+  ok: 66 files, 2 links
+== 1b. the kernel collections
+== 1c. the auxiliary kernel collection is one file for every package
+== 2. the driver's files
+driver files: 68 listed, 0 already current, 68 placed (4 on the system volume, 64 on the data volume)
+== 2a. the Maxwell/Pascal extensions an earlier install placed
+  none
+RECEIPT kernel collection: standard (no Maxwell or Pascal card)
+== 2b. the auxiliary collection loader (the kit's own name: com.nullmoth.auxkcload)
+  placed /Library/NullMoth/bringup/auxkcload and /System/Library/LaunchDaemons/com.nullmoth.auxkcload.plist
+== 3. NVIDIAShared.bundle and nvmtl/air-opt are not part of this driver
+  not installed: /Library/GPUBundles/NVIDIAShared.bundle
+  not installed: /Library/GPUBundles/nvmtl/air-opt
+== 3b. saved icon images
+  removed the saved icon images (rebuilt at the next start)
+== 3c. Local AI (only when asked for: --local-ai)
+  not asked for; this package carries it (--local-ai stages it)
+== 4. not done by this script
+  NVRM.kext is injected by the boot loader (1401 builds that); the interpreter and routes come from install-system.sh
+  the auxiliary kernel collection is placed as built, not rebuilt: it is only known to load on the machine it was built on
+installed; restart to finish
+OK   the macOS 27 system package and driver are set up. Restart and choose macOS 27
+RESULT ok
+== 2026-12-08 22:17:25 activate
+STOP macOS 27 is not offered by this build of 1401. It needs the NullMoth v3 kit, which is not public. Nothing was changed
+RESULT stop
+== 2026-12-08 22:17:48 activate
+STEP Making the macOS 27 startup files the default
+OK   this Mac now starts from the macOS 27 startup files; macOS 26's are kept at EFI/OC-26
+OK   the boot picker now starts macOS 27 by itself
+NOTE keep the 1401 USB stick: it still starts macOS 26. Cancel Golden Gate from macOS 26 puts everything back
+RESULT ok
