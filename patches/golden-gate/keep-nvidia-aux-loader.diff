@@ -28,7 +28,28 @@
  
  echo "STEP this machine's graphics"
  if [ -z "$VENDORS" ]; then
-@@ -291,20 +295,13 @@
+@@ -225,9 +229,17 @@
+   return 1
+ }
+ # <<< common.sh fetch
+-fill_from() {   # $1 = a folder laid out like linux-firmware: copy the listed files that are there
+-  awk '{print $2}' "$WORK/fw.list" | while IFS= read -r p; do
+-    [ -f "$1/$p" ] && [ ! -f "$WORK/fw/$p" ] && mkdir -p "$(dirname "$WORK/fw/$p")" && cp -X "$1/$p" "$WORK/fw/$p"; done; return 0; }
++fill_from() {   # Mismatched cached files fall through to the kit's verified network download.
++  local sum p dst
++  while read -r sum p; do
++    dst="$WORK/fw/$p"
++    [ ! -f "$dst" ] && [ -f "$1/$p" ] && mkdir -p "$(dirname "$dst")" || continue
++    cp -X "$1/$p" "$dst" && (cd "$WORK/fw" && printf '%s  %s\n' "$sum" "$p" | shasum -a 256 --strict -c --quiet) >/dev/null 2>&1 ||
++      rm -f "$dst"
++  done < "$WORK/fw.list"
++  return 0
++}
++[ -z "${GA403WM_FIRMWARE_CACHE:-}" ] || fill_from "$GA403WM_FIRMWARE_CACHE"
+ [ -n "$FWFROM" ] && fill_from "$FWFROM"
+ # the running macOS's own copy, if the 2.x test driver put one there (it came from the same list)
+ [ -d /Library/NullMoth/firmware ] && [ -z "$FWFROM" ] && fill_from /Library/NullMoth/firmware
+@@ -291,20 +303,13 @@
  put "$WORK/fw" "$FW" 755
  while IFS= read -r k; do [ -n "$k" ] || continue; case "$k" in "$P"/*) put "$k" "$DATA/Library/Extensions/${k##*/}" 755;; esac; done <<< "$KEXTS"
  put "$WORK/aux.kc" "$AUX" 744

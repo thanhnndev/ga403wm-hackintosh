@@ -28,7 +28,8 @@ installer=$kit/driver_test/install-igpu.sh
 helper=$kit/driver/auxkcload-job.sh
 matches_hash() { [ -f "$1" ] && [ "$(shasum -a 256 < "$1" | cut -d ' ' -f 1)" = "$2" ]; }
 matches_hash "$installer" 9fd87e56f40af92dd1398dd3c4902883bf1d42d6fbb2021221ce946aeb3db583 &&
-    matches_hash "$helper" b1010e1ed4ec181bc12c72746c4c462631091dbd9cec8d3c83f22b89ac97ad62 ||
+    matches_hash "$helper" b1010e1ed4ec181bc12c72746c4c462631091dbd9cec8d3c83f22b89ac97ad62 &&
+    matches_hash "$kit/driver_test/gpu-firmware.txt" 69dad0c29eae90af06c183ad4f92a2a8f3adfe28a5740631c43399d2babd17d2 ||
     fail 'Use the extracted Liberator Beta 9 release kit.'
 
 plist_value() { plutil -extract "$1" raw -o - "$2"; }
@@ -74,6 +75,7 @@ if [ "$mode" = --apply ] && [ "$(id -u)" != 0 ]; then
 fi
 
 repo=$(cd "$(dirname "$0")/.." && pwd -P)
+export GA403WM_FIRMWARE_CACHE=${GA403WM_FIRMWARE_CACHE:-$repo/build/golden-gate-beta9/firmware-cache}
 work=$(mktemp -d -t ga403wm-hybrid)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/driver" "$work/driver_test"
