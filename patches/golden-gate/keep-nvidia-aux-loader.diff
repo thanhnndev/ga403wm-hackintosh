@@ -49,6 +49,17 @@
  [ -n "$FWFROM" ] && fill_from "$FWFROM"
  # the running macOS's own copy, if the 2.x test driver put one there (it came from the same list)
  [ -d /Library/NullMoth/firmware ] && [ -z "$FWFROM" ] && fill_from /Library/NullMoth/firmware
+@@ -237,8 +249,8 @@
+     say "fetching $(wc -l < "$WORK/fw.need" | tr -d ' ') files"
+     while IFS= read -r p; do mkdir -p "$(dirname "$WORK/fw/$p")"
+       fetch_any "$WORK/fw/$p" "$(awk -v f="$p" '$2==f{print $1; exit}' "$WORK/fw.list")" \
+-        "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/$COMMIT/$p" \
+-        "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/$p?id=$COMMIT" ||
++        "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/$p?id=$COMMIT" \
++        "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/$COMMIT/$p" ||
+         { rm -f "$WORK/fw/$p"; echo "  could not fetch $p"; }
+     done < "$WORK/fw.need"
+   fi
 @@ -291,20 +303,13 @@
  put "$WORK/fw" "$FW" 755
  while IFS= read -r k; do [ -n "$k" ] || continue; case "$k" in "$P"/*) put "$k" "$DATA/Library/Extensions/${k##*/}" 755;; esac; done <<< "$KEXTS"
