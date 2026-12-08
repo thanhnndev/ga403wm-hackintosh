@@ -3,6 +3,8 @@
 The OpenCore configuration this project was developed and tested with. It boots the **macOS 15.6.1 (24G90) Recovery** image
 from a USB stick with OpenCore 1.0.9. A full macOS install on the internal disk has not been tried with it.
 
+For the macOS 27.2 port, start with the working Tahoe EFI and use the [Golden Gate port notes](../docs/GOLDEN-GATE.md).
+
 | | |
 |---|---|
 | Machine | ASUS ROG Zephyrus G14 GA403WM, Ryzen AI 9 HX 370 (Strix Point / Zen 5), Radeon 890M, RTX 5060 Laptop GPU |

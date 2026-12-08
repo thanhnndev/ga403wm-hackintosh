@@ -1,0 +1,52 @@
+--- install-igpu.sh
++++ install-igpu.sh
+@@ -145,18 +145,22 @@
+ [ "$bad" = 0 ] && [ "$n" -gt 0 ] || die "the payload does not match MANIFEST ($n files listed)"
+ say "$n files match MANIFEST"
+ [ -d "$P/Library/Extensions/NMXGPU.kext" ] || die "the payload has no NMXGPU.kext"
+-if [ "$ACCEL" = 1 ]; then [ -d "$P/Library/Extensions/NMXAccel.kext" ] || die "--accel, but the payload has no NMXAccel.kext"; fi
++if [ "$ACCEL" = 1 ]; then
++  [ -d "$P/Library/Extensions/NMXAccel.kext" ] || die "--accel, but the payload has no NMXAccel.kext"
++  nvmtl=/Library/GPUBundles/NVMTLDriver.bundle/Contents/MacOS/NVMTLDriver
++  cmp -s "$PAYLOAD/../driver/payload$nvmtl" "$DATA$nvmtl" || die "the NVIDIA-installed Metal plugin does not match this kit"
++fi
+ 
+ echo "STEP the macOS 27 volumes"
+ b=$(/usr/libexec/PlistBuddy -c 'Print :ProductBuildVersion' "$SYS/System/Library/CoreServices/SystemVersion.plist" 2>/dev/null)
+ [ "$b" = "$WANT_BUILD" ] || die "the system volume holds build ${b:-?}; this package is for $WANT_BUILD"
+ for f in "$BOOTKC" "$SYSKC" "$KERNEL"; do [ -f "$f" ] || die "not found: $f (macOS 27 must be laid down first)"; done
+-LOADER="$PAYLOAD/../driver/payload/usr/libexec/auxkcload"
+-LJOB="$PAYLOAD/../driver/payload/System/Library/LaunchDaemons/com.apple.kernelmanagement.auxkcload.plist"
+-[ -f "$LOADER" ] && [ -f "$LJOB" ] || die "the kit's collection loader is not beside this package (driver/payload)"
++[ -x "$DATA$(aux_bin_path)" ] && [ -f "$SYS$(aux_job_path)" ] || die "finish the NVIDIA package first: its AuxKC loader and job are required"
++/usr/bin/codesign -d --entitlements - "$DATA$(aux_bin_path)" 2>/dev/null | grep -q kext-collection-management \
++  || die "the NVIDIA package's AuxKC loader is missing its collection-management entitlement"
+ # NMXAudio rides in the same collection: on an iGPU-only PC it is the sound driver as much as on an NVIDIA one
+ AUDIO="$PAYLOAD/../driver/payload/Library/Extensions/NMXAudio.kext"
+-say "boot and system collections, kernel and loader are present"
++say "boot and system collections, kernel and the NVIDIA-installed loader are present"
+ 
+ echo "STEP this machine's graphics"
+ if [ -z "$VENDORS" ]; then
+@@ -291,20 +295,13 @@
+ put "$WORK/fw" "$FW" 755
+ while IFS= read -r k; do [ -n "$k" ] || continue; case "$k" in "$P"/*) put "$k" "$DATA/Library/Extensions/${k##*/}" 755;; esac; done <<< "$KEXTS"
+ put "$WORK/aux.kc" "$AUX" 744
+-# $LJOB (the package's Apple-labelled job file) is not used: the job is written here under the kit's own label.
+-put "$LOADER" "$DATA$(aux_bin_path)" 755
+-/usr/bin/codesign --force --sign - --identifier "$(aux_label)" "$DATA$(aux_bin_path)" >/dev/null 2>&1 || say "note: the loader could not be re-signed under its own name"
+-aux_job_text > "$WORK/auxkcload.plist" && put "$WORK/auxkcload.plist" "$SYS$(aux_job_path)" 644
+-aux_retire_old "$SYS" 1
+ if [ "$ACCEL" = 1 ]; then
+   for f in "$P"/Library/GPUBundles/nvmtl/*; do put "$f" "$DATA/Library/GPUBundles/nvmtl/${f##*/}" 755; done
+-  DB="$PAYLOAD/../driver/payload/Library/GPUBundles/NVMTLDriver.bundle"
+-  [ -d "$DB" ] && put "$DB" "$DATA/Library/GPUBundles/NVMTLDriver.bundle" 755
+ fi
+ SKIP="$DATA/Library/NullMoth/bringup/explicit-load.skip"
+ [ -e "$SKIP" ] || { mkdir -p "${SKIP%/*}" && : > "$SKIP" && chmod 644 "$SKIP" && rec "$SKIP"; } || die "could not make the loader's skip list"
+ printf 'test\n' > "$WORK/gp" && put "$WORK/gp" "$PATHFILE" 644
+-say "placed: firmware, $(printf '%s' "$KEXTS" | grep -c .) extensions, the collection, its loader and launch job$([ "$ACCEL" = 1 ] && echo ", the Vulkan drivers and the Metal plugin"), and the graphics path (test)"
++say "placed: firmware, $(printf '%s' "$KEXTS" | grep -c .) extensions and the collection$([ "$ACCEL" = 1 ] && echo ", the AMD/Intel Vulkan drivers"), and the graphics path (test); kept the NVIDIA-installed loader and job"
+ echo "RESULT ok"
+ }
+ main "$@"
