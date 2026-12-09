@@ -98,10 +98,15 @@ def main():
     parser.add_argument('output', type=Path, help='path for the new config.plist')
     parser.add_argument('--framebuffer-only', action='store_true', help='match the NMXGPU-only OLED bring-up')
     parser.add_argument('--trace-boot', action='store_true', help='keep the boot picker visible and log to the EFI')
+    parser.add_argument('--standard-smbios', action='store_true',
+                        help='publish SMBIOS using the standard EFI GUIDs')
     args = parser.parse_args()
     try:
         config = plistlib.loads(args.config.read_bytes())
         capped = prepare(config, framebuffer_only=args.framebuffer_only)
+        if args.standard_smbios:
+            config['PlatformInfo']['UpdateSMBIOSMode'] = 'Create'
+            config['Kernel']['Quirks']['CustomSMBIOSGuid'] = False
         if args.trace_boot:
             misc = config['Misc']
             misc['Boot']['ShowPicker'] = True
